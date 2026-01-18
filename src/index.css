@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Code Explainer - Dark Developer Theme */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Professional dark theme */
+    --background: 222 47% 8%;
+    --foreground: 213 31% 91%;
+
+    --card: 222 47% 10%;
+    --card-foreground: 213 31% 91%;
+
+    --popover: 222 47% 10%;
+    --popover-foreground: 213 31% 91%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 8%;
+
+    --secondary: 222 47% 12%;
+    --secondary-foreground: 213 31% 91%;
+
+    --muted: 222 47% 14%;
+    --muted-foreground: 215 16% 65%;
+
+    --accent: 217 91% 50%;
+    --accent-foreground: 213 31% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 213 31% 98%;
+
+    --border: 222 47% 18%;
+    --input: 222 47% 14%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --code-bg: 222 47% 11%;
+    --code-line: 222 47% 16%;
+    --syntax-keyword: 217 91% 65%;
+    --syntax-string: 142 76% 58%;
+    --syntax-function: 199 89% 65%;
+    --syntax-comment: 215 16% 50%;
+    --syntax-number: 43 96% 56%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(199 89% 65%));
+    --gradient-accent: linear-gradient(135deg, hsl(217 91% 50%), hsl(199 89% 55%));
+    --gradient-dark: linear-gradient(180deg, hsl(222 47% 10%), hsl(222 47% 8%));
+
+    --glow-primary: 0 0 0 0;
+    --glow-accent: 0 0 0 0;
+
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 213 31% 91%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 222 47% 8%;
+    --sidebar-accent: 222 47% 12%;
+    --sidebar-accent-foreground: 213 31% 91%;
+    --sidebar-border: 222 47% 18%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  .dark {
+    /* Same as root since we're dark-first */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  code,
+  pre,
+  .code-editor {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace !important;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .gradient-text-accent {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+
+  .code-container {
+    background: hsl(var(--code-bg));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .glass-card {
+    @apply backdrop-blur-xl border;
+    background: hsl(var(--card) / 0.8);
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  .typing-indicator span {
+    animation: typing 1.4s ease-in-out infinite;
+    opacity: 0.4;
+  }
+
+  .typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes typing {
+
+    0%,
+    100% {
+      opacity: 0.4;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+/* PrismJS Theme - Custom Dark */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: hsl(var(--syntax-comment));
+}
+
+.token.punctuation {
+  color: hsl(var(--muted-foreground));
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: hsl(var(--syntax-number));
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: hsl(var(--syntax-string));
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: hsl(var(--foreground));
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: hsl(var(--syntax-keyword));
+}
+
+.token.function,
+.token.class-name {
+  color: hsl(var(--syntax-function));
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: hsl(var(--accent));
+}
